@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectar TikTok · 99 Nights of Horror</title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px">
+<h1>Conectar TikTok</h1>
+<p id="estado">Esperando el código de TikTok…</p>
+<textarea id="codigo" readonly style="width:100%;height:90px;display:none"></textarea>
+<p><button id="copiar" style="display:none;font-size:1.1em;padding:8px 16px">Copiar código</button></p>
+<p id="paso" style="display:none">Pegalo en GitHub: Actions → <b>Conectar TikTok</b> → Run workflow → campo “codigo”. Vale unos minutos.</p>
+<script>
+const q = new URLSearchParams(location.search);
+const codigo = q.get("code"), error = q.get("error_description") || q.get("error");
+const estado = document.getElementById("estado");
+if (codigo) {
+  estado.textContent = "Listo. Este es tu código:";
+  const t = document.getElementById("codigo"); t.value = codigo; t.style.display = "block";
+  const b = document.getElementById("copiar"); b.style.display = "inline-block";
+  b.onclick = () => { navigator.clipboard.writeText(codigo); b.textContent = "Copiado"; };
+  document.getElementById("paso").style.display = "block";
+} else if (error) { estado.textContent = "TikTok devolvió un error: " + error; }
+</script>
+</body></html>
